@@ -1,4 +1,5 @@
 import * as React from "react"
+import Image from "next/image"
 import { cn } from "cn"
 
 function Card({
@@ -19,7 +20,47 @@ function Card({
   )
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+function CardImage({
+  src,
+  hoverSrc,
+  alt,
+  className,
+}: {
+  src: string
+  hoverSrc: string
+  alt: string
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        "group/image relative aspect-square w-full overflow-hidden",
+        className
+      )}
+    >
+      {/* Normal Image */}
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        className="object-cover transition-opacity duration-500 group-hover/image:opacity-0"
+      />
+
+      {/* Hover Image */}
+      <Image
+        src={hoverSrc}
+        alt={`${alt} alternate view`}
+        fill
+        className="object-cover opacity-0 transition-opacity duration-500 group-hover/image:opacity-100"
+      />
+    </div>
+  )
+}
+
+function CardHeader({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
@@ -32,7 +73,10 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
@@ -45,7 +89,10 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+function CardDescription({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
@@ -55,7 +102,10 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+function CardAction({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-action"
@@ -68,7 +118,10 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+function CardContent({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
@@ -78,7 +131,10 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+function CardFooter({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
@@ -93,6 +149,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 export {
   Card,
+  CardImage,
   CardHeader,
   CardFooter,
   CardTitle,

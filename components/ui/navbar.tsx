@@ -16,35 +16,42 @@ export default function Navbar() {
   const [productsOpen, setProductsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 w-full border-b border-[#106AB8]/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
-        {/* Logo */}
+        {/* ================= LOGO ================= */}
         <Link
           href="/"
-          className="flex items-center gap-2"
+          className="flex items-center gap-3"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-black text-white">
-            <span className="text-lg font-bold">H</span>
+          {/* Heaven Logo */}
+          <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[#EAF5FC]">
+            <img
+              src="/logo.png"
+              alt="Heaven Products"
+              className="h-full w-full object-contain"
+            />
           </div>
 
           <div className="flex flex-col">
-            <span className="text-lg font-bold leading-none tracking-tight">
+            <span className="text-xl font-bold leading-none tracking-tight text-gray-900">
               Heaven
             </span>
-            <span className="text-xs font-medium text-zinc-500">
-              Products
+
+            <span className="mt-1 text-[11px] font-medium tracking-wide text-[#106AB8]">
+              PRODUCTS
             </span>
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* ================= DESKTOP NAVIGATION ================= */}
         <div className="hidden items-center gap-8 md:flex">
 
+          {/* Home */}
           <Link
             href="/"
-            className="text-sm font-medium text-zinc-900 transition-colors hover:text-zinc-500"
+            className="text-sm font-semibold text-[#106AB8] transition-colors hover:text-[#075A9F]"
           >
             Home
           </Link>
@@ -53,9 +60,10 @@ export default function Navbar() {
           <div className="relative">
             <button
               onClick={() => setProductsOpen(!productsOpen)}
-              className="flex items-center gap-1 text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-950"
+              className="flex items-center gap-1 text-sm font-medium text-gray-700 transition-colors hover:text-[#106AB8]"
             >
               Products
+
               <ChevronDown
                 className={`h-4 w-4 transition-transform ${
                   productsOpen ? "rotate-180" : ""
@@ -64,10 +72,11 @@ export default function Navbar() {
             </button>
 
             {productsOpen && (
-              <div className="absolute left-1/2 top-full mt-3 w-52 -translate-x-1/2 rounded-xl border bg-white p-2 shadow-lg">
+              <div className="absolute left-1/2 top-full mt-4 w-56 -translate-x-1/2 rounded-2xl border border-[#106AB8]/10 bg-white p-2 shadow-xl shadow-[#106AB8]/10">
+
                 <Link
                   href="/products"
-                  className="block rounded-lg px-3 py-2 text-sm hover:bg-zinc-100"
+                  className="block rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   onClick={() => setProductsOpen(false)}
                 >
                   All Products
@@ -75,7 +84,7 @@ export default function Navbar() {
 
                 <Link
                   href="/products/new"
-                  className="block rounded-lg px-3 py-2 text-sm hover:bg-zinc-100"
+                  className="block rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   onClick={() => setProductsOpen(false)}
                 >
                   New Arrivals
@@ -83,7 +92,7 @@ export default function Navbar() {
 
                 <Link
                   href="/products/best-sellers"
-                  className="block rounded-lg px-3 py-2 text-sm hover:bg-zinc-100"
+                  className="block rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   onClick={() => setProductsOpen(false)}
                 >
                   Best Sellers
@@ -91,7 +100,7 @@ export default function Navbar() {
 
                 <Link
                   href="/products/sale"
-                  className="block rounded-lg px-3 py-2 text-sm hover:bg-zinc-100"
+                  className="block rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   onClick={() => setProductsOpen(false)}
                 >
                   Sale
@@ -100,35 +109,38 @@ export default function Navbar() {
             )}
           </div>
 
+          {/* Categories */}
           <Link
             href="/categories"
-            className="text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-950"
+            className="text-sm font-medium text-gray-700 transition-colors hover:text-[#106AB8]"
           >
             Categories
           </Link>
 
+          {/* About */}
           <Link
             href="/about"
-            className="text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-950"
+            className="text-sm font-medium text-gray-700 transition-colors hover:text-[#106AB8]"
           >
             About
           </Link>
 
+          {/* Contact */}
           <Link
             href="/contact"
-            className="text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-950"
+            className="text-sm font-medium text-gray-700 transition-colors hover:text-[#106AB8]"
           >
             Contact
           </Link>
         </div>
 
-        {/* Desktop Actions */}
+        {/* ================= DESKTOP ACTIONS ================= */}
         <div className="hidden items-center gap-2 md:flex">
 
           {/* Search */}
           <button
             aria-label="Search"
-            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-zinc-100"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-all hover:bg-[#EAF5FC] hover:text-[#106AB8]"
           >
             <Search className="h-5 w-5" />
           </button>
@@ -137,7 +149,7 @@ export default function Navbar() {
           <Link
             href="/account"
             aria-label="Account"
-            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-zinc-100"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-all hover:bg-[#EAF5FC] hover:text-[#106AB8]"
           >
             <User className="h-5 w-5" />
           </Link>
@@ -146,11 +158,11 @@ export default function Navbar() {
           <Link
             href="/cart"
             aria-label="Shopping cart"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-zinc-100"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-all hover:bg-[#EAF5FC] hover:text-[#106AB8]"
           >
             <ShoppingCart className="h-5 w-5" />
 
-            <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white">
+            <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#106AB8] px-1 text-[10px] font-bold text-white">
               0
             </span>
           </Link>
@@ -158,31 +170,33 @@ export default function Navbar() {
           {/* CTA */}
           <Link
             href="/products"
-            className="ml-2 rounded-lg bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+            className="ml-3 rounded-full bg-[#106AB8] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#106AB8]/20 transition-all hover:bg-[#075A9F] hover:shadow-lg hover:shadow-[#106AB8]/25"
           >
             Shop Now
           </Link>
         </div>
 
-        {/* Mobile Actions */}
+        {/* ================= MOBILE ACTIONS ================= */}
         <div className="flex items-center gap-1 md:hidden">
 
+          {/* Cart */}
           <Link
             href="/cart"
             aria-label="Shopping cart"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-zinc-100"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
           >
             <ShoppingCart className="h-5 w-5" />
 
-            <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white">
+            <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#106AB8] px-1 text-[10px] font-bold text-white">
               0
             </span>
           </Link>
 
+          {/* Menu */}
           <button
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-zinc-100"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
           >
             {mobileOpen ? (
               <X className="h-6 w-6" />
@@ -193,25 +207,26 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* ================= MOBILE NAVIGATION ================= */}
       {mobileOpen && (
-        <div className="border-t bg-white md:hidden">
+        <div className="border-t border-[#106AB8]/10 bg-white md:hidden">
           <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
 
             <div className="flex flex-col gap-1">
 
+              {/* Home */}
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-zinc-100"
+                className="rounded-xl px-4 py-3 text-sm font-semibold text-[#106AB8] transition hover:bg-[#EAF5FC]"
               >
                 Home
               </Link>
 
-              {/* Mobile Products */}
+              {/* Products */}
               <button
                 onClick={() => setProductsOpen(!productsOpen)}
-                className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-sm font-medium hover:bg-zinc-100"
+                className="flex items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
               >
                 Products
 
@@ -223,11 +238,12 @@ export default function Navbar() {
               </button>
 
               {productsOpen && (
-                <div className="ml-3 border-l pl-3">
+                <div className="ml-4 border-l-2 border-[#106AB8]/20 pl-3">
+
                   <Link
                     href="/products"
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100"
+                    className="block rounded-xl px-4 py-2.5 text-sm text-gray-600 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   >
                     All Products
                   </Link>
@@ -235,7 +251,7 @@ export default function Navbar() {
                   <Link
                     href="/products/new"
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100"
+                    className="block rounded-xl px-4 py-2.5 text-sm text-gray-600 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   >
                     New Arrivals
                   </Link>
@@ -243,7 +259,7 @@ export default function Navbar() {
                   <Link
                     href="/products/best-sellers"
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100"
+                    className="block rounded-xl px-4 py-2.5 text-sm text-gray-600 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   >
                     Best Sellers
                   </Link>
@@ -251,49 +267,54 @@ export default function Navbar() {
                   <Link
                     href="/products/sale"
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100"
+                    className="block rounded-xl px-4 py-2.5 text-sm text-gray-600 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
                   >
                     Sale
                   </Link>
                 </div>
               )}
 
+              {/* Categories */}
               <Link
                 href="/categories"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-zinc-100"
+                className="rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
               >
                 Categories
               </Link>
 
+              {/* About */}
               <Link
                 href="/about"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-zinc-100"
+                className="rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
               >
                 About
               </Link>
 
+              {/* Contact */}
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-zinc-100"
+                className="rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
               >
                 Contact
               </Link>
 
+              {/* Account */}
               <Link
                 href="/account"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-zinc-100"
+                className="rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#EAF5FC] hover:text-[#106AB8]"
               >
                 Account
               </Link>
 
+              {/* Shop Now */}
               <Link
                 href="/products"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 rounded-lg bg-black px-4 py-3 text-center text-sm font-medium text-white hover:bg-zinc-800"
+                className="mt-2 rounded-full bg-[#106AB8] px-4 py-3 text-center text-sm font-semibold text-white shadow-md shadow-[#106AB8]/20 transition hover:bg-[#075A9F]"
               >
                 Shop Now
               </Link>
