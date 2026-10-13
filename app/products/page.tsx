@@ -1,12 +1,12 @@
-import PageIntro from "@/components/ui/PageIntro";
 import ProductCard from "@/components/ui/ProductCard";
+import PageIntro from "@/components/ui/PageIntro";
 
 const products = [
-  { name: "Ceylon Cinnamon", category: "Spices", price: 15, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
-  { name: "Black Pepper", category: "Spices", price: 12, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
-  { name: "Turmeric", category: "Spices", price: 10, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
+  { name: "Ceylon Cinnamon", category: "Sweet & warming", price: 15, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
+  { name: "Black Pepper", category: "Whole spice", price: 12, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
+  { name: "Turmeric", category: "Golden & earthy", price: 10, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
 ];
 
 export default function ProductsPage() {
-  return <main><PageIntro eyebrow="Our products" title={<>Everyday quality, <span className="text-[#8fd0f6]">selected with care.</span></>} description="Discover pantry essentials selected to make every meal a little better." /><section className="bg-[#f4f9fc] py-16 sm:py-20"><div className="mx-auto max-w-7xl px-6 lg:px-8"><div className="mb-8 flex flex-wrap gap-2">{["All products", "Spices", "New arrivals"].map((filter, index) => <button type="button" key={filter} className={`rounded-full px-4 py-2 text-sm font-semibold ${index === 0 ? "bg-[#176db0] text-white" : "border border-[#176db0]/20 bg-white text-[#176db0]"}`}>{filter}</button>)}</div><div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.name} {...product} />)}</div></div></section></main>;
+  return <main><PageIntro eyebrow="The spice cupboard" title={<>Spices for the <span className="text-[#e6bb78]">way you cook.</span></>} description="Browse a growing selection of island favourites and everyday spices for home cooks." /><section className="bg-[#faf6ee] py-14 sm:py-18"><div className="mx-auto max-w-7xl px-6 lg:px-8"><div className="mb-8 rounded-2xl border border-[#e1d2bd] bg-[#f2e9d9] p-5 sm:flex sm:items-center sm:justify-between"><div><p className="font-serif text-xl font-semibold text-[#38251b]">Good things begin with a pinch.</p><p className="mt-1 text-sm leading-6 text-[#705d4f]">Explore our current favourites. More spice cupboard staples are on the way.</p></div><span className="mt-3 inline-block rounded-full bg-[#fffaf1] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#a5472c] sm:mt-0">Ceylon inspired</span></div><div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.name} {...product} />)}</div></div></section></main>;
 }

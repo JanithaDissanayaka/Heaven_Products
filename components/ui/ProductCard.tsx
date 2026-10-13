@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { ShoppingCart } from "lucide-react";
+import Link from "next/link";
 
 import {
   Card,
@@ -28,17 +26,17 @@ export default function ProductCard({
     <Card
       className="
         group overflow-hidden
-        border border-[#176db0]/15
+        border border-[#dfd1bd]
         bg-white
         shadow-sm
         transition-all duration-300
         hover:-translate-y-1
         hover:shadow-xl
-        hover:shadow-[#176db0]/15
+        hover:shadow-[#73351f]/10
       "
     >
       {/* Image */}
-      <div className="relative aspect-square overflow-hidden bg-[#eaf4fb]">
+      <div className="relative aspect-square overflow-hidden bg-[#f2e9d9]">
         
         {/* Normal Image */}
         <Image
@@ -75,7 +73,7 @@ export default function ProductCard({
               bg-white/95
               px-3 py-1.5
               text-xs font-semibold
-              text-[#176db0]
+              text-[#73351f]
               shadow-sm
             "
           >
@@ -90,46 +88,46 @@ export default function ProductCard({
           className="
             text-lg
             font-semibold
-            text-[#12314a]
+            text-[#38251b]
             transition-colors
-            group-hover:text-[#176db0]
+            group-hover:text-[#a5472c]
           "
         >
           {name}
         </h3>
 
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-xl font-bold text-[#176db0]">
+          <span className="text-xl font-bold text-[#73351f]">
             ${price.toFixed(2)}
           </span>
 
-          <span className="text-xs font-medium text-[#176db0]/65">
-            In Stock
+          <span className="text-xs font-medium text-[#75634f]">
+            Spice cupboard favourite
           </span>
         </div>
       </CardContent>
 
       {/* Footer */}
-      <CardFooter className="border-t border-[#176db0]/10 bg-[#f8fbfd] p-4">
-        <button
+      <CardFooter className="border-t border-[#dfd1bd] bg-[#fffdf8] p-4">
+        <Link
+          href="/contact"
           className="
             flex w-full
             items-center justify-center gap-2
             rounded-full
-            bg-[#176db0]
+            bg-[#73351f]
             px-5 py-3
             text-sm font-semibold
             text-white
             shadow-md
-            shadow-[#176db0]/20
+            shadow-[#73351f]/20
             transition-all duration-300
-            hover:bg-[#0d568f]
+            hover:bg-[#542615]
             hover:shadow-lg
           "
         >
-          <ShoppingCart className="h-4 w-4" />
-          Add to Cart
-        </button>
+          Ask about this spice
+        </Link>
       </CardFooter>
     </Card>
   );
