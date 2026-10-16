@@ -34,22 +34,22 @@ export default function RootLayout({
         <main className="flex-1">
           {children}
         </main>
-        <footer className="bg-[#2b1a13] text-[#f8efe3]">
-          <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+        <footer className="bg-[#342e25] text-[#f8efe3]">
+          <div className="mx-auto grid max-w-screen-2xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-14">
             <div>
-              <p className="font-serif text-2xl font-semibold">Heaven <span className="text-[#d6a65e]">Spices</span></p>
-              <p className="mt-3 max-w-sm text-sm leading-6 text-[#f8efe3]/70">A little island warmth for every kitchen. Explore spices and blends made for the way you love to cook.</p>
+              <p className="font-serif text-2xl font-semibold">Heaven <span className="text-[#e2b96f]">Spices</span></p>
+              <p className="mt-4 max-w-lg text-base leading-7 text-[#f8efe3]/80">A little island warmth for every kitchen. Explore spices and blends made for the way you love to cook.</p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#d6a65e]">Explore</p>
-              <div className="mt-3 flex flex-col gap-2 text-sm text-[#f8efe3]/80"><Link href="/products">Shop spices</Link><Link href="/categories">Browse collections</Link><Link href="/about">Our story</Link></div>
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#e2b96f]">Explore</p>
+              <div className="mt-4 flex flex-col gap-3 text-base text-[#f8efe3]/85"><Link href="/products">Shop spices</Link><Link href="/categories">Browse collections</Link><Link href="/about">Our story</Link></div>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#d6a65e]">Get in touch</p>
-              <Link className="mt-3 inline-block text-sm text-[#f8efe3]/80" href="/contact">Questions about an order or ingredient?</Link>
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#e2b96f]">Get in touch</p>
+              <Link className="mt-4 inline-block text-base text-[#f8efe3]/85" href="/contact">Questions about an order or ingredient?</Link>
             </div>
           </div>
-          <div className="border-t border-white/10 px-6 py-4 text-center text-xs text-[#f8efe3]/55">© {new Date().getFullYear()} Heaven Spices. Made for good food.</div>
+          <div className="border-t border-white/10 px-6 py-5 text-center text-sm text-[#f8efe3]/65">© {new Date().getFullYear()} Heaven Spices. Made for good food.</div>
         </footer>
       </body>
     </html>

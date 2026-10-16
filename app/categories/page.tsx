@@ -9,5 +9,5 @@ const categories = [
 ];
 
 export default function CategoriesPage() {
-  return <main><PageIntro eyebrow="Browse the spice shelf" title={<>A flavour for <span className="text-[#e6bb78]">every dish.</span></>} description="Start with the form you love: whole spices, everyday powders or warming curry favourites." /><section className="bg-[#faf6ee] py-16 sm:py-20"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">{categories.map((category) => <CategoryCard key={category.name} {...category} />)}</div></section></main>;
+  return <main><PageIntro eyebrow="Browse the spice shelf" title={<>A flavour for <span className="text-[#e2b96f]">every dish.</span></>} description="Start with the form you love: whole spices, everyday powders or warming curry favourites." /><section className="bg-[#faf7f1] py-16 sm:py-20"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">{categories.map((category) => <CategoryCard key={category.name} {...category} />)}</div></section></main>;
 }

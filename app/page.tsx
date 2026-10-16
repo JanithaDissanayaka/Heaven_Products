@@ -1,46 +1,65 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Flame, Leaf, Sparkles } from "lucide-react";
-import HeroBanner from "@/components/ui/HeroBanner";
-import ProductCard from "@/components/ui/ProductCard";
+import { ArrowDown, ArrowRight, Leaf, PackageCheck, Sparkles, Truck } from "lucide-react";
 
-const products = [
-  { name: "Ceylon Cinnamon", category: "Sweet & warming", price: 15, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
-  { name: "Black Pepper", category: "Whole spice", price: 12, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
-  { name: "Turmeric", category: "Golden & earthy", price: 10, image: "/hero.jpeg", hoverImage: "/hero.jpeg" },
-];
-
-const pillars = [
-  { icon: Leaf, title: "Island grown flavour", text: "Discover the distinctive character of spices from Sri Lanka." },
-  { icon: Flame, title: "Made for your kitchen", text: "Familiar favourites to bring colour, aroma and warmth to everyday meals." },
-  { icon: Sparkles, title: "A pinch goes a long way", text: "Find the right spice for a quick weekday curry or a table full of guests." },
+const favourites = [
+  { name: "Ceylon Cinnamon", note: "Sweet, warm and unmistakably Sri Lankan", price: "From Rs. 1,250", position: "center 30%", tone: "#ead8bd" },
+  { name: "Turmeric Powder", note: "Golden colour for everyday cooking", price: "From Rs. 890", position: "left 30%", tone: "#e8c976" },
+  { name: "Whole Cardamom", note: "Small pods with a beautiful aroma", price: "From Rs. 1,480", position: "center 54%", tone: "#cad0a0" },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#faf6ee]">
-      <HeroBanner />
-
-      <section className="bg-[#faf6ee] px-6 py-16 sm:py-20 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a5472c]">From our spice cupboard</p>
-              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#38251b] sm:text-4xl">The flavours you reach for.</h2>
-              <p className="mt-3 max-w-xl leading-7 text-[#705d4f]">A few kitchen favourites to start with. Find a new favourite, or restock a familiar one.</p>
-            </div>
-            <Link href="/products" className="inline-flex items-center gap-2 text-sm font-bold text-[#a5472c] hover:text-[#74321f]">Shop all spices <ArrowRight className="h-4 w-4" /></Link>
+    <div className="home-page">
+      <section className="video-hero">
+        <video className="video-hero-media" autoPlay muted loop playsInline preload="metadata" poster="/hero.jpeg" aria-hidden="true">
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
+        <div className="video-hero-shade" />
+        <div className="video-hero-content">
+          <p className="eyebrow eyebrow-light"><span className="eyebrow-line" /> Heaven Spices · Sri Lanka</p>
+          <h1>Bring the island<br />to your <em>table.</em></h1>
+          <p className="video-hero-description">A pantry of vibrant Ceylon spices, thoughtfully sourced for the everyday meals and special gatherings that bring us together.</p>
+          <div className="hero-actions">
+            <Link href="/products" className="button button-coral">Explore our spices <ArrowRight size={17} /></Link>
+            <Link href="/about" className="hero-text-link">Get to know us <ArrowRight size={16} /></Link>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.name} {...product} />)}</div>
         </div>
+        <div className="hero-scroll"><span>Discover Heaven</span><ArrowDown size={16} /></div>
+        <div className="hero-side-note">GROWN WITH CARE · SHARED WITH LOVE</div>
       </section>
 
-      <section className="border-y border-[#e9decc] bg-[#f2e9d9] px-6 py-16 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a5472c]">A taste of Sri Lanka</p><h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-[#38251b] sm:text-4xl">Let the aroma lead the way.</h2><p className="mt-4 leading-7 text-[#705d4f]">From the sweet warmth of cinnamon to the gentle heat of pepper, spices are the little details that make a dish your own.</p></div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">{pillars.map(({ icon: Icon, title, text }) => <div key={title} className="rounded-2xl border border-[#dccbb2] bg-[#faf6ee] p-6"><Icon className="h-6 w-6 text-[#a5472c]" /><h3 className="mt-5 font-serif text-xl font-semibold text-[#38251b]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#705d4f]">{text}</p></div>)}</div>
-          <Link href="/about" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#73351f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#542615]">Get to know Heaven <ArrowRight className="h-4 w-4" /></Link>
+      <div className="promise-strip">
+        <span><Leaf size={18} /> Sri Lankan goodness</span><i />
+        <span><Sparkles size={18} /> Carefully selected</span><i />
+        <span><PackageCheck size={18} /> Packed fresh</span><i />
+        <span><Truck size={18} /> Island-wide delivery</span>
+      </div>
+
+      <section className="section favourites-section">
+        <div className="section-heading">
+          <div><p className="eyebrow">The well-loved essentials</p><h2>A good kitchen<br />starts <em>right here.</em></h2></div>
+          <Link href="/products" className="round-link" aria-label="View all spices"><ArrowRight size={20} /></Link>
         </div>
+        <div className="favourites-grid">
+          {favourites.map((item, index) => <Link href="/products" key={item.name} className="favourite-card">
+            <div className="favourite-photo" style={{ backgroundColor: item.tone }}>
+              <Image src="/hero.jpeg" alt={item.name} fill sizes="(max-width: 700px) 90vw, 30vw" style={{ objectPosition: item.position }} className="object-cover" />
+              <span className="product-index">0{index + 1}</span><span className="product-arrow"><ArrowRight size={17} /></span>
+            </div>
+            <div className="product-meta"><span>HEAVEN PANTRY</span><span>{item.price}</span></div>
+            <h3>{item.name}</h3><p>{item.note}</p>
+          </Link>)}
+        </div>
+        <Link href="/products" className="all-products-link">Browse the full collection <ArrowRight size={16} /></Link>
       </section>
-    </main>
+
+      <section className="story-panel">
+        <div className="story-art"><Image src="/hero.jpeg" alt="A colourful collection of ingredients for Sri Lankan cooking" fill sizes="(max-width: 800px) 100vw, 50vw" className="object-cover" /></div>
+        <div className="story-copy"><p className="eyebrow">A little closer to home</p><h2>Flavour with<br /><em>a sense of place.</em></h2><p>Good food has a way of bringing everyone together. We gather the spices that have always belonged in our kitchens and make them easy to bring into yours.</p><Link href="/about" className="button button-outline">Our story <ArrowRight size={17} /></Link><span className="story-flower">✳</span></div>
+      </section>
+
+      <section className="closing-note"><p className="eyebrow">For home cooks, hosts and curious palates</p><h2>Make room for<br /><em>something delicious.</em></h2><Link href="/products" className="button button-green">Find your flavour <ArrowRight size={17} /></Link></section>
+    </div>
   );
 }
