@@ -59,7 +59,6 @@ export default function Home() {
         <div className="story-copy"><p className="eyebrow">A little closer to home</p><h2>Flavour with<br /><em>a sense of place.</em></h2><p>Good food has a way of bringing everyone together. We gather the spices that have always belonged in our kitchens and make them easy to bring into yours.</p><Link href="/about" className="button button-outline">Our story <ArrowRight size={17} /></Link><span className="story-flower">✳</span></div>
       </section>
 
-      <section className="closing-note"><p className="eyebrow">For home cooks, hosts and curious palates</p><h2>Make room for<br /><em>something delicious.</em></h2><Link href="/products" className="button button-green">Find your flavour <ArrowRight size={17} /></Link></section>
     </div>
   );
 }

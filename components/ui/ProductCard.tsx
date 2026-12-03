@@ -26,17 +26,17 @@ export default function ProductCard({
     <Card
       className="
         group overflow-hidden
-        border border-[#e3dacb]
+        border border-[#dce5ed]
         bg-white
         shadow-sm
         transition-all duration-300
         hover:-translate-y-1
         hover:shadow-xl
-        hover:shadow-[#342e25]/10
+        hover:shadow-[#123b60]/10
       "
     >
       {/* Image */}
-      <div className="relative aspect-square overflow-hidden bg-[#eee7dc]">
+      <div className="relative aspect-square overflow-hidden bg-[#edf5fb]">
         
         {/* Normal Image */}
         <Image
@@ -73,7 +73,7 @@ export default function ProductCard({
               bg-white/95
               px-3 py-1.5
               text-sm font-semibold
-              text-[#a94e32]
+              text-[#2878b9]
               shadow-sm
             "
           >
@@ -88,40 +88,40 @@ export default function ProductCard({
           className="
             font-serif text-2xl
             font-normal
-            text-[#29251f]
+            text-[#17191c]
             transition-colors
-            group-hover:text-[#a94e32]
+            group-hover:text-[#2878b9]
           "
         >
           {name}
         </h3>
 
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-xl font-semibold text-[#a94e32]">
+          <span className="text-xl font-semibold text-[#2878b9]">
             ${price.toFixed(2)}
           </span>
 
-          <span className="text-xs font-medium text-[#766f65]">
+          <span className="text-xs font-medium text-[#626b74]">
             Spice cupboard favourite
           </span>
         </div>
       </CardContent>
 
       {/* Footer */}
-      <CardFooter className="border-t border-[#e3dacb] bg-[#faf7f1] p-5">
+      <CardFooter className="border-t border-[#dce5ed] bg-white p-5">
         <Link
           href="/contact"
           className="
             flex w-full
             items-center justify-center gap-2
-            bg-[#a94e32]
+            bg-[#2878b9]
             px-5 py-4
             text-xs font-semibold
             text-white
             shadow-md
-            shadow-[#a94e32]/20
+            shadow-[#2878b9]/20
             transition-all duration-300
-            hover:bg-[#8e3f29]
+            hover:bg-[#123b60]
             hover:shadow-lg
           "
         >
