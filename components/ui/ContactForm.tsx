@@ -23,7 +23,7 @@ export default function ContactForm() {
 
   if (sent) {
     return (
-      <div className="contact-success" role="status">
+      <div className="contact-success heritage-card" role="status">
         <p>Your email draft is ready.</p>
         <p>
           Review it and press Send in your email app. If it did not open, email{" "}
@@ -34,13 +34,13 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={submitForm} className="contact-form">
+    <form onSubmit={submitForm} className="contact-form heritage-card">
       <div className="contact-form-fields">
         <label>Name<input required name="name" autoComplete="name" /></label>
         <label>Email<input required type="email" name="email" autoComplete="email" /></label>
       </div>
       <label className="contact-message-label">Message<textarea required name="message" rows={5} /></label>
-      <button type="submit">Prepare email</button>
+      <button type="submit" className="heritage-card-button">Prepare email</button>
     </form>
   );
 }

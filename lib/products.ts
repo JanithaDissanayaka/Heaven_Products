@@ -15,7 +15,7 @@ export const products: Product[] = [
     description: "A balanced ground spice blend for curries, sauces and savoury home cooking.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/Gemini_Generated_Image_sna1r9sna1r9sna1.jpeg",
+    image: "/product-cutouts/curry-powder.webp",
     featured: false,
   },
   {
@@ -24,7 +24,7 @@ export const products: Product[] = [
     description: "Vibrant red chilli powder that brings colour and lively heat to everyday dishes.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/2077f59a-9119-47c0-acba-dca4d5d95309.jpeg",
+    image: "/product-cutouts/chilli-powder.webp",
     featured: false,
   },
   {
@@ -33,7 +33,7 @@ export const products: Product[] = [
     description: "Golden ground turmeric with earthy warmth for curries, rice and marinades.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/Gemini_Generated_Image_jyrpypjyrpypjyrp.jpeg",
+    image: "/product-cutouts/turmeric-powder.webp",
     featured: true,
   },
   {
@@ -42,7 +42,7 @@ export const products: Product[] = [
     description: "Dried chilli pieces for a bold kick and extra texture in sambols and curries.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/Gemini_Generated_Image_owfkfvowfkfvowfk.jpeg",
+    image: "/product-cutouts/chilli-pieces.webp",
     featured: false,
   },
   {
@@ -51,7 +51,7 @@ export const products: Product[] = [
     description: "Sweet, woody cinnamon for warming drinks, baking, rice and slow-cooked curries.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/Gemini_Generated_Image_q6hb0lq6hb0lq6hb.jpeg",
+    image: "/product-cutouts/cinnamon.webp",
     featured: true,
   },
   {
@@ -60,7 +60,7 @@ export const products: Product[] = [
     description: "A savoury, aromatic pepper for seasoning vegetables, soups and marinades.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/Gemini_Generated_Image_90kjzi90kjzi90kj.jpeg",
+    image: "/product-cutouts/black-pepper.webp",
     featured: false,
   },
   {
@@ -69,7 +69,7 @@ export const products: Product[] = [
     description: "Fragrant green cardamom pods for tea, desserts, rice and homemade spice blends.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/Gemini_Generated_Image_lomswslomswsloms.jpeg",
+    image: "/product-cutouts/cardamom.webp",
     featured: true,
   },
   {
@@ -78,7 +78,7 @@ export const products: Product[] = [
     description: "Bold, aromatic whole cloves to add depth to rice dishes, curries and spiced drinks.",
     size: "500 g",
     price: "Ask for price",
-    image: "/Product%20Packegs/Gemini_Generated_Image_wt6eicwt6eicwt6e.jpeg",
+    image: "/product-cutouts/cloves.webp",
     featured: false,
   },
 ];

@@ -6,7 +6,7 @@ const contactDetails = [{ label: "Email us", value: "hello@heavenproducts.lk", i
 
 export default function ContactPage() {
   return (
-    <main>
+    <main className="parchment-page">
       <PageIntro
         eyebrow="Contact Heaven"
         title={<>A spice question? <span>We’re all ears.</span></>}
@@ -18,7 +18,7 @@ export default function ContactPage() {
             <h2 className="contact-heading">Let’s talk good food.</h2>
             <div className="contact-details">
               {contactDetails.map(({ label, value, icon: Icon }) => (
-                <div key={label} className="contact-detail">
+                <div key={label} className="contact-detail heritage-card">
                   <div className="contact-detail-icon"><Icon size={19} /></div>
                   <div>
                     <p className="contact-detail-label">{label}</p>

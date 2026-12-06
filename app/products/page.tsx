@@ -4,7 +4,7 @@ import { products } from "@/lib/products";
 
 export default function ProductsPage() {
   return (
-    <main>
+    <main className="interior-page">
       <PageIntro
         eyebrow="The spice cupboard"
         title={<>Find your perfect <span>spice pack.</span></>}
@@ -12,7 +12,7 @@ export default function ProductsPage() {
       />
       <section className="catalog-section">
         <div className="content-inner">
-          <div className="catalog-note">
+          <div className="catalog-note heritage-card">
             <div>
               <h2>A little spice goes a long way.</h2>
               <p>

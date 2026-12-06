@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cinzel, Geist, Geist_Mono, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/ui/navbar";
 import Link from "next/link";
@@ -16,6 +16,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+});
+
+const notoSerif = Noto_Serif({
+  variable: "--font-noto-serif",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Heaven Spices | Flavour from Sri Lanka",
   description: "Shop aromatic Ceylon spices and everyday cooking favourites from Heaven Spices.",
@@ -27,7 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} ${notoSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <Navbar />

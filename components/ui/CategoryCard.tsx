@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
+import VintageCardCorners from "@/components/ui/VintageCardCorners";
 
 interface CategoryCardProps {
   name: string;
@@ -10,11 +11,12 @@ interface CategoryCardProps {
 
 export default function CategoryCard({ name, description, icon: Icon }: CategoryCardProps) {
   return (
-    <Link href="/products" className="category-card">
-      <div className="category-card-icon"><Icon size={23} /></div>
+    <Link href="/products" className="category-card heritage-card heritage-card-interactive">
+      <VintageCardCorners />
       <h2>{name}</h2>
+      <div className="category-card-icon"><Icon size={38} /></div>
       <p>{description}</p>
-      <span className="category-card-cta">Explore spices <ArrowUpRight size={15} /></span>
+      <span className="category-card-cta heritage-card-button">Explore spices <ArrowUpRight size={15} /></span>
     </Link>
   );
 }

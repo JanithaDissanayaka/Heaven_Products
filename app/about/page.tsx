@@ -1,5 +1,6 @@
 import { HeartHandshake, Leaf, Sparkles } from "lucide-react";
 import PageIntro from "@/components/ui/PageIntro";
+import VintageCardCorners from "@/components/ui/VintageCardCorners";
 
 const values = [
   { title: "A love of flavour", description: "We believe spices can turn simple ingredients into something worth gathering around.", icon: Sparkles },
@@ -9,7 +10,7 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <main className="parchment-page">
       <PageIntro
         eyebrow="Our story"
         title={<>A little warmth, <span>from our island.</span></>}
@@ -31,9 +32,10 @@ export default function AboutPage() {
           </div>
           <div className="value-grid">
             {values.map(({ title, description, icon: Icon }) => (
-              <article key={title} className="value-card">
-                <Icon size={24} />
+              <article key={title} className="value-card heritage-card">
+                <VintageCardCorners />
                 <h3>{title}</h3>
+                <div className="value-card-icon"><Icon size={38} /></div>
                 <p>{description}</p>
               </article>
             ))}

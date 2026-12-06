@@ -10,7 +10,7 @@ const categories = [
 
 export default function CategoriesPage() {
   return (
-    <main>
+    <main className="parchment-page">
       <PageIntro
         eyebrow="Browse the spice shelf"
         title={<>A flavour for <span>every dish.</span></>}
