@@ -8,5 +8,38 @@ const values = [
 ];
 
 export default function AboutPage() {
-  return <main><PageIntro eyebrow="Our story" title={<>A little warmth, <span className="text-[#a9d7f7]">from our island.</span></>} description="Heaven Spices is here to make it easier to bring the character of Sri Lankan spices into your everyday cooking." /><section className="bg-white py-16 sm:py-20"><div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2878b9]">The Heaven table</p><h2 className="mt-4 font-serif text-3xl font-normal tracking-tight text-[#17191c]">A good meal has a way of bringing us together.</h2></div><p className="text-base leading-8 text-[#626b74]">Every kitchen has its own rhythm: a pot simmering, a pinch added by instinct, a recipe shared across generations. We celebrate that everyday magic with spices that invite you to cook, taste and make each dish your own.</p></div><div className="mx-auto mt-14 grid max-w-7xl gap-5 px-6 sm:grid-cols-3 lg:px-8">{values.map(({ title, description, icon: Icon }) => <div key={title} className="border border-[#dce5ed] bg-white p-6"><Icon className="h-6 w-6 text-[#2878b9]" /><h3 className="mt-6 font-serif text-xl font-normal text-[#17191c]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#626b74]">{description}</p></div>)}</div></section></main>;
+  return (
+    <main>
+      <PageIntro
+        eyebrow="Our story"
+        title={<>A little warmth, <span>from our island.</span></>}
+        description="Heaven Spices is here to make it easier to bring the character of Sri Lankan spices into your everyday cooking."
+      />
+      <section className="content-section">
+        <div className="content-inner">
+          <div className="story-intro">
+            <div>
+              <p className="eyebrow">The Heaven table</p>
+              <h2>A good meal has a way of bringing us together.</h2>
+            </div>
+            <p>
+              Every kitchen has its own rhythm: a pot simmering, a pinch added
+              by instinct, a recipe shared across generations. We celebrate that
+              everyday magic with spices that invite you to cook, taste and make
+              each dish your own.
+            </p>
+          </div>
+          <div className="value-grid">
+            {values.map(({ title, description, icon: Icon }) => (
+              <article key={title} className="value-card">
+                <Icon size={24} />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }

@@ -1,133 +1,58 @@
 import Image from "next/image";
 import Link from "next/link";
-
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
 
 interface ProductCardProps {
   name: string;
   category: string;
-  price: number;
+  description: string;
+  size: string;
+  price: string;
   image: string;
-  hoverImage: string;
+  placeholderImage: boolean;
 }
 
 export default function ProductCard({
   name,
   category,
+  description,
+  size,
   price,
   image,
-  hoverImage,
+  placeholderImage,
 }: ProductCardProps) {
+  const imageNote = placeholderImage
+    ? "Image shown is the 500 g pack for reference."
+    : "500 g product package";
+
   return (
-    <Card
-      className="
-        group overflow-hidden
-        border border-[#dce5ed]
-        bg-white
-        shadow-sm
-        transition-all duration-300
-        hover:-translate-y-1
-        hover:shadow-xl
-        hover:shadow-[#123b60]/10
-      "
-    >
-      {/* Image */}
-      <div className="relative aspect-square overflow-hidden bg-[#edf5fb]">
-        
-        {/* Normal Image */}
+    <article className="product-card">
+      <div className="product-card-photo">
         <Image
           src={image}
-          alt={name}
+          alt={`${name} package, ${imageNote}`}
           fill
-          className="
-            object-cover
-            transition-all duration-500
-            group-hover:scale-105
-            group-hover:opacity-0
-          "
+          sizes="(max-width: 700px) 82vw, 290px"
+          className="object-contain"
         />
-
-        {/* Hover Image */}
-        <Image
-          src={hoverImage}
-          alt={`${name} alternate view`}
-          fill
-          className="
-            object-cover
-            opacity-0
-            transition-all duration-500
-            group-hover:scale-105
-            group-hover:opacity-100
-          "
-        />
-
-        {/* Category Badge */}
-        <div className="absolute left-4 top-4">
-          <span
-            className="
-              rounded-full
-              bg-white/95
-              px-3 py-1.5
-              text-sm font-semibold
-              text-[#2878b9]
-              shadow-sm
-            "
-          >
-            {category}
-          </span>
+      </div>
+      <div className="product-card-content">
+        <div className="product-card-meta">
+          <span>Heaven Products</span>
+          <span>{category}</span>
+        </div>
+        <h3>{name}</h3>
+        <p className="product-card-description">{description}</p>
+        {placeholderImage && <p className="product-image-note">{imageNote}</p>}
+        <div className="product-card-purchase">
+          <p className="product-card-price">
+            <strong>{price}</strong><span> / {size}</span>
+          </p>
+          <Link href="/contact" className="product-card-link">
+            Ask to order <ArrowRight size={14} />
+          </Link>
         </div>
       </div>
-
-      {/* Product Details */}
-      <CardContent className="p-6 sm:p-7">
-        <h3
-          className="
-            font-serif text-2xl
-            font-normal
-            text-[#17191c]
-            transition-colors
-            group-hover:text-[#2878b9]
-          "
-        >
-          {name}
-        </h3>
-
-        <div className="mt-3 flex items-center justify-between">
-          <span className="text-xl font-semibold text-[#2878b9]">
-            ${price.toFixed(2)}
-          </span>
-
-          <span className="text-xs font-medium text-[#626b74]">
-            Spice cupboard favourite
-          </span>
-        </div>
-      </CardContent>
-
-      {/* Footer */}
-      <CardFooter className="border-t border-[#dce5ed] bg-white p-5">
-        <Link
-          href="/contact"
-          className="
-            flex w-full
-            items-center justify-center gap-2
-            bg-[#2878b9]
-            px-5 py-4
-            text-xs font-semibold
-            text-white
-            shadow-md
-            shadow-[#2878b9]/20
-            transition-all duration-300
-            hover:bg-[#123b60]
-            hover:shadow-lg
-          "
-        >
-          Ask about this spice
-        </Link>
-      </CardFooter>
-    </Card>
+    </article>
   );
 }

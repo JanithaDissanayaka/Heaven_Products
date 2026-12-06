@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
 import { useState } from "react";
@@ -27,10 +26,10 @@ export default function Navbar() {
 
   return (
     <header className="site-header">
-      <nav className="site-nav">
-        <Link href="/" className="brand-mark" onClick={closeMenu} aria-label="Heaven Spices home">
-          <span className="brand-image"><Image src="/logo.jpeg" alt="Heaven" width={1195} height={896} priority /></span>
-          <span className="brand-name">SPICES<b>FROM SRI LANKA</b></span>
+      <div className="announcement-bar">Sri Lankan spices, packed with care · Island-wide delivery</div>
+      <nav className="site-nav" aria-label="Main navigation">
+        <Link href="/" className="brand-mark" onClick={closeMenu} aria-label="Heaven Products home">
+          <span className="brand-name">HEAVEN PRODUCTS</span>
         </Link>
         <div className="desktop-nav">
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`nav-link${pathname === "/" ? " is-active" : ""}`}>Home</Link>
