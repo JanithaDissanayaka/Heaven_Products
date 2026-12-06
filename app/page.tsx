@@ -9,6 +9,7 @@ import {
   Truck,
 } from "lucide-react";
 import { products } from "@/lib/products";
+import { publicAsset } from "@/lib/public-asset";
 import VintageCardCorners from "@/components/ui/VintageCardCorners";
 
 const favourites = products.filter((product) => product.featured);
@@ -24,10 +25,10 @@ export default function Home() {
           loop
           playsInline
           preload="metadata"
-          poster="/hero.jpeg"
+          poster={publicAsset("/hero.jpeg")}
           aria-hidden="true"
         >
-          <source src="/video/hero.mp4" type="video/mp4" />
+          <source src={publicAsset("/video/hero.mp4")} type="video/mp4" />
         </video>
         <div className="video-hero-shade" />
         <div className="video-hero-content">
@@ -93,7 +94,7 @@ export default function Home() {
                   <h3>{item.name}</h3>
                   <div className="favourite-photo">
                     <Image
-                      src={item.image}
+                      src={publicAsset(item.image)}
                       alt={`${item.name} 500 g package`}
                       fill
                       sizes="(max-width: 700px) 90vw, 30vw"
@@ -137,7 +138,7 @@ export default function Home() {
       <section className="story-panel">
         <div className="story-art">
           <Image
-            src="/Product%20Packegs/section3.jpeg"
+            src={publicAsset("/Product%20Packegs/section3.jpeg")}
             alt="Bowls of colorful spices ready for Sri Lankan cooking"
             fill
             sizes="(max-width: 800px) 100vw, 50vw"

@@ -764,7 +764,7 @@
   background-color: var(--forest-dark);
   background-image:
     linear-gradient(rgb(20 43 29 / 68%), rgb(20 43 29 / 68%)),
-    url("/Product%20Packegs/map.jpeg");
+    var(--map-background-image);
   background-position: center 20%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -904,7 +904,7 @@
   background-color: var(--forest-dark);
   background-image:
     linear-gradient(rgb(20 43 29 / 68%), rgb(20 43 29 / 68%)),
-    url("/Product%20Packegs/background.jpeg");
+    var(--parchment-background-image);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -921,7 +921,7 @@
   background-color: var(--forest-dark);
   background-image:
     linear-gradient(rgb(20 43 29 / 68%), rgb(20 43 29 / 68%)),
-    url("/Product%20Packegs/map.jpeg");
+    var(--map-background-image);
   background-position: center 20%;
   background-size: cover;
   background-repeat: no-repeat;

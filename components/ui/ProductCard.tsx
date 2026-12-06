@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import VintageCardCorners from "@/components/ui/VintageCardCorners";
+import { publicAsset } from "@/lib/public-asset";
 
 interface ProductCardProps {
   name: string;
@@ -36,7 +37,7 @@ export default function ProductCard({
         <h3>{name}</h3>
         <div className="product-card-photo">
           <Image
-            src={image}
+            src={publicAsset(image)}
             alt={`${name} package, ${imageNote}`}
             fill
             sizes="(max-width: 700px) 66vw, 220px"

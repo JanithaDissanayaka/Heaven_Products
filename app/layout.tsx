@@ -1,10 +1,12 @@
 
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Cinzel, Geist, Geist_Mono, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/ui/navbar";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
+import { publicAsset } from "@/lib/public-asset";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,6 +28,16 @@ const notoSerif = Noto_Serif({
   subsets: ["latin"],
 });
 
+type PublicBackgroundStyles = CSSProperties & {
+  "--map-background-image": string;
+  "--parchment-background-image": string;
+};
+
+const publicBackgroundStyles: PublicBackgroundStyles = {
+  "--map-background-image": `url("${publicAsset("/Product%20Packegs/map.jpeg")}")`,
+  "--parchment-background-image": `url("${publicAsset("/Product%20Packegs/background.jpeg")}")`,
+};
+
 export const metadata: Metadata = {
   title: "Heaven Spices | Flavour from Sri Lanka",
   description: "Shop aromatic Ceylon spices and everyday cooking favourites from Heaven Spices.",
@@ -38,6 +50,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} ${notoSerif.variable} h-full antialiased`}
+      style={publicBackgroundStyles}
     >
       <body className="flex min-h-full flex-col">
         <Navbar />
