@@ -31,11 +31,13 @@ const notoSerif = Noto_Serif({
 type PublicBackgroundStyles = CSSProperties & {
   "--map-background-image": string;
   "--parchment-background-image": string;
+  "--sourcing-story-background-image": string;
 };
 
 const publicBackgroundStyles: PublicBackgroundStyles = {
   "--map-background-image": `url("${publicAsset("/Product%20Packegs/map.jpeg")}")`,
   "--parchment-background-image": `url("${publicAsset("/Product%20Packegs/background.jpeg")}")`,
+  "--sourcing-story-background-image": `url("${publicAsset("/Product%20Packegs/section4.jpeg")}")`,
 };
 
 export const metadata: Metadata = {
@@ -64,6 +66,25 @@ export default function RootLayout({
             <h2>Make room for<br /><em>something delicious.</em></h2>
             <Link href="/products" className="footer-invite-link">Find your flavour <ArrowRight size={17} /></Link>
           </div>
+          <section className="sourcing-story" aria-labelledby="sourcing-story-heading">
+            <div className="sourcing-story-content">
+              <h2 id="sourcing-story-heading">Why Heaven Products Taste Different</h2>
+              <p>
+                Great cooking starts with fresh ingredients, yet most spices sit
+                in supply chains for months—or years—until all that’s left is
+                colored dust.
+              </p>
+              <p>
+                We source directly from trusted growers, skip the middlemen, and
+                mill in small batches to lock in natural oils and bold aroma.
+                When you open a pack of Heaven Products, you don’t just see the
+                color—you smell the harvest.
+              </p>
+              <Link href="/about" className="sourcing-story-link">
+                Read Our Sourcing Story <ArrowRight size={17} />
+              </Link>
+            </div>
+          </section>
           <div className="footer-columns">
             <div>
               <Link href="/" aria-label="Heaven Products home" className="footer-logo">
